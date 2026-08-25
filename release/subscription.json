@@ -1,0 +1,7 @@
+{
+  "version": 11,
+  "entry_package": "sources_by_talon",
+  "download_url": "https://raw.githubusercontent.com/talonshaw/tingshu-sources/main/release/sources_by_talon.jar",
+  "update_msg": "修复有听网封面不显示: 封面图有防盗链, 给guoguo.org.cn封面注入Referer(实现CoverUrlExtraHeaders)",
+  "support_url": "https://github.com/talonshaw/tingshu-sources"
+}
