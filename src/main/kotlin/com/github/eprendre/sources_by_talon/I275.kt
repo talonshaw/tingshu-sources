@@ -94,7 +94,9 @@ object I275 : TingShu() {
                 } catch (e: Exception) {
                     emptyMap()
                 }
-                val audioRe = Regex("https?://[^\"'\\s<>]+?\\.(?:m4a|mp3)[^\"'\\s<>]*")
+                // 站点的 APlayer url 字段里的斜杠会被 JSON 样式转义成 \/ (如 http:\/\/...\/...m4a),
+                // 因此正则里 scheme 的两个斜杠各允许一个可选的反斜杠前缀。
+                val audioRe = Regex("https?:\\\\?/\\\\?/[^\"'\\s<>]+?\\.(?:m4a|mp3)[^\"'\\s<>]*")
                 var result = "" // 命中可播喜马拉雅直链
                 repeat(10) {
                     if (result.isNotEmpty()) return@repeat
@@ -107,9 +109,10 @@ object I275 : TingShu() {
                     }
                     result = urls.firstOrNull { it.contains("xmcdn") || it.contains("ximalaya") } ?: ""
                 }
-                // 只返回可播的喜马拉雅直链; 同时把可能下发的 http:// 规范为 https://,
-                // 规避 https 上下文里的混合内容拦截。
-                if (result.isEmpty()) "" else result.replace(Regex("^http://"), "https://")
+                // 只返回可播的喜马拉雅直链; 把抽取到的 \/ 还原成 /, 并把可能下发的 http://
+                // 规范为 https://, 规避 https 上下文里的混合内容拦截。
+                if (result.isEmpty()) ""
+                else result.replace("\\/", "/").replace(Regex("^http://"), "https://")
             } catch (e: Exception) {
                 ""
             }
