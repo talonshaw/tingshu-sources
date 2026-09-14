@@ -1,7 +1,7 @@
 {
   "version": 12,
   "entry_package": "sources_by_talon",
-  "download_url": "https://raw.githubusercontent.com/talonshaw/tingshu-sources/main/release/sources_by_talon.jar",
+  "download_url": "https://raw.githubusercontent.com/talonshaw/tingshu-sources/master/release/sources_by_talon.jar",
   "update_msg": "修复275听书网无法播放: 站点把章节音频URL的斜杠转义为\\/ (http:\\/\\/...m4a), 调整正则匹配并还原斜杠后再播放",
   "support_url": "https://github.com/talonshaw/tingshu-sources"
 }

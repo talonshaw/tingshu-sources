@@ -7,5 +7,5 @@
 在「我的听书」App 中，进入 **源管理 → 订阅源 → 添加**，填入下面的订阅地址：
 
 ```
-https://raw.githubusercontent.com/talonshaw/tingshu-sources/main/release/subscription.json
+https://raw.githubusercontent.com/talonshaw/tingshu-sources/master/release/subscription.json
 ```
