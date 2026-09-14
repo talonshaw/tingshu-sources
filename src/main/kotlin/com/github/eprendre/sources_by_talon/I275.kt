@@ -94,7 +94,12 @@ object I275 : TingShu() {
                 } catch (e: Exception) {
                     emptyMap()
                 }
-                val audioRe = Regex("https?://[^\"'\\s<>]+?\\.(?:m4a|mp3)[^\"'\\s<>]*")
+                // 站点把音频地址写在 JS 字符串里, 且对 / 做了 \/ 转义, 例如:
+                //   url: "http:\/\/audiopay.cos.tx.xmcdn.com\/download\/...m4a?..."
+                // 因此正则的协议部分必须兼容 \/ 转义; 匹配后再把 \/ 还原成 /,
+                // 否则下游播放器拿到的是带反斜杠的"伪 URL", 无法播放,
+                // 表现为"章节有标题但没有对应音频"。
+                val audioRe = Regex("https?:\\\\?/\\\\?/[^\"'\\s<>]+?\\.(?:m4a|mp3)[^\"'\\s<>]*")
                 var result = "" // 命中可播喜马拉雅直链
                 repeat(10) {
                     if (result.isNotEmpty()) return@repeat
@@ -107,9 +112,9 @@ object I275 : TingShu() {
                     }
                     result = urls.firstOrNull { it.contains("xmcdn") || it.contains("ximalaya") } ?: ""
                 }
-                // 只返回可播的喜马拉雅直链; 同时把可能下发的 http:// 规范为 https://,
-                // 规避 https 上下文里的混合内容拦截。
-                if (result.isEmpty()) "" else result.replace(Regex("^http://"), "https://")
+                // 只返回可播的喜马拉雅直链; 同时解开 JS 字符串里的 \/ 转义,
+                // 并把可能下发的 http:// 规范为 https://, 规避 https 上下文里的混合内容拦截。
+                if (result.isEmpty()) "" else result.replace("\\/", "/").replace(Regex("^http://"), "https://")
             } catch (e: Exception) {
                 ""
             }
